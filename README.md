@@ -15,7 +15,7 @@ Isaac Sim과 Isaac Lab 위에서 로봇 강화학습 환경을 만들고, PPO로
 
 모든 코드는 NVIDIA Isaac Lab 공식 문서의 모듈 경로와 설정 규격에 맞춰 작성해 GPU 워크스테이션에서 바로 학습과 재생에 쓸 수 있으며, 동시에 보상 수식·역기구학·지형·센서 계산이 실제로 의도대로 동작하는지 CPU 환경에서도 수치로 검증할 수 있게 확인하였습니다. 
 GPU 워크스테이션에서 도는 코드와 이 저장소에서 실제로 돌려 수치를 남긴 CPU 검증 코드를 함께 두었습니다. Isaac Lab은 GPU와 시뮬레이터 바이너리를 요구하므로, 환경 구성이 의도대로 계산되는지는 MuJoCo와 numpy로 같은 수식을 옮겨 확인했습니다. 두 갈래는 같은 이름의 보상 항목(`track_lin_vel_xy_exp`, `base_height_exp`, `feet_air_time_positive_biped`, `action_rate_l2` 등)과 같은 하이퍼파라미터(`clip_param`, `desired_kl`, `gamma`, `lam`)를 쓰므로, CPU에서 확인한 계산이 Isaac Lab 설정에 그대로 대응합니다.
-```
+
 
 ![열 단계 흐름](docs/architecture_flow.png)
 
