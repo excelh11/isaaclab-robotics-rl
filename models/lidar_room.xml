@@ -1,0 +1,33 @@
+<mujoco model="lidar_room">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.004" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <statistic center="0 0 0.6" extent="6"/>
+
+  <asset>
+    <material name="wall" rgba="0.72 0.74 0.78 1"/>
+    <material name="obstacle" rgba="0.80 0.45 0.22 1"/>
+    <material name="robot" rgba="0.20 0.34 0.62 1"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 0.05" rgba="0.95 0.95 0.96 1"/>
+    <light name="key" pos="0 0 6" dir="0 0 -1" directional="true" diffuse="0.8 0.8 0.8"/>
+    <camera name="top" pos="0 0 9.5" xyaxes="1 0 0 0 1 0" fovy="45"/>
+
+    <geom name="wall_north" type="box" pos="0 4.0 0.5" size="5.0 0.1 0.5" material="wall"/>
+    <geom name="wall_south" type="box" pos="0 -4.0 0.5" size="5.0 0.1 0.5" material="wall"/>
+    <geom name="wall_east" type="box" pos="5.0 0 0.5" size="0.1 4.0 0.5" material="wall"/>
+    <geom name="wall_west" type="box" pos="-5.0 0 0.5" size="0.1 4.0 0.5" material="wall"/>
+
+    <geom name="box_a" type="box" pos="1.2 1.0 0.35" size="0.5 0.5 0.35" material="obstacle"/>
+    <geom name="box_b" type="box" pos="-1.6 1.6 0.35" size="0.4 0.6 0.35" material="obstacle"/>
+    <geom name="box_c" type="box" pos="2.4 -1.4 0.35" size="0.6 0.4 0.35" material="obstacle"/>
+    <geom name="box_d" type="box" pos="-2.2 -1.0 0.35" size="0.45 0.45 0.35" material="obstacle"/>
+
+    <body name="robot" pos="0 0 0.12">
+      <freejoint name="robot_free"/>
+      <geom name="robot_body" type="cylinder" size="0.12 0.12" mass="4.0" material="robot"/>
+      <site name="lidar" pos="0 0 0.10" size="0.02" rgba="0.9 0.2 0.2 1"/>
+    </body>
+  </worldbody>
+</mujoco>

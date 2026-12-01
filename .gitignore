@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+logs/
+outputs/
+*.usd
+*.usd.layers
+reports/_tmp/

@@ -1,0 +1,79 @@
+<mujoco model="biped_stand">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <statistic center="0 0 0.6" extent="1.0"/>
+
+  <default>
+    <geom friction="1.1 0.005 0.0001" contype="1" conaffinity="1"/>
+    <position kp="260" kv="14" ctrllimited="true" forcelimited="true" forcerange="-180 180"/>
+    <default class="leg">
+      <joint type="hinge" axis="0 1 0" damping="0.15"/>
+    </default>
+  </default>
+
+  <asset>
+    <material name="torso" rgba="0.30 0.34 0.44 1"/>
+    <material name="thigh" rgba="0.42 0.47 0.58 1"/>
+    <material name="shin" rgba="0.55 0.60 0.70 1"/>
+    <material name="foot" rgba="0.18 0.20 0.24 1"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 0.05" rgba="0.93 0.93 0.95 1"/>
+    <light name="key" pos="0 -2.4 3.0" dir="0 0.5 -1" directional="true" diffuse="0.8 0.8 0.8"/>
+    <camera name="front" pos="0 -3.0 1.0" xyaxes="1 0 0 0 0.32 0.95" fovy="40"/>
+    <camera name="side" pos="3.0 0 1.0" xyaxes="0 1 0 -0.32 0 0.95" fovy="40"/>
+
+    <body name="torso" pos="0 0 0.92">
+      <freejoint name="root"/>
+      <geom name="torso_geom" type="box" size="0.10 0.16 0.22" mass="10.0" material="torso"/>
+      <site name="imu" pos="0 0 0.0" size="0.02" rgba="0.9 0.4 0.1 1"/>
+
+      <body name="left_thigh" pos="0 0.09 -0.22">
+        <joint name="left_hip_pitch" class="leg" range="-1.4 1.2"/>
+        <geom name="left_thigh_geom" type="capsule" fromto="0 0 0 0 0 -0.33" size="0.045" mass="4.0" material="thigh"/>
+        <body name="left_shin" pos="0 0 -0.33">
+          <joint name="left_knee" class="leg" range="-2.3 0.1"/>
+          <geom name="left_shin_geom" type="capsule" fromto="0 0 0 0 0 -0.33" size="0.038" mass="3.0" material="shin"/>
+          <body name="left_foot" pos="0 0 -0.33">
+            <joint name="left_ankle_pitch" class="leg" range="-0.9 0.7"/>
+            <geom name="left_foot_geom" type="box" pos="0.02 0 -0.02" size="0.13 0.055 0.02" mass="0.9" material="foot"/>
+            <site name="left_foot_site" pos="0.02 0 -0.02" size="0.015" rgba="0.2 0.75 0.3 1"/>
+          </body>
+        </body>
+      </body>
+
+      <body name="right_thigh" pos="0 -0.09 -0.22">
+        <joint name="right_hip_pitch" class="leg" range="-1.4 1.2"/>
+        <geom name="right_thigh_geom" type="capsule" fromto="0 0 0 0 0 -0.33" size="0.045" mass="4.0" material="thigh"/>
+        <body name="right_shin" pos="0 0 -0.33">
+          <joint name="right_knee" class="leg" range="-2.3 0.1"/>
+          <geom name="right_shin_geom" type="capsule" fromto="0 0 0 0 0 -0.33" size="0.038" mass="3.0" material="shin"/>
+          <body name="right_foot" pos="0 0 -0.33">
+            <joint name="right_ankle_pitch" class="leg" range="-0.9 0.7"/>
+            <geom name="right_foot_geom" type="box" pos="0.02 0 -0.02" size="0.13 0.055 0.02" mass="0.9" material="foot"/>
+            <site name="right_foot_site" pos="0.02 0 -0.02" size="0.015" rgba="0.2 0.75 0.3 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="left_hip_act" joint="left_hip_pitch" ctrlrange="-1.4 1.2"/>
+    <position name="left_knee_act" joint="left_knee" ctrlrange="-2.3 0.1"/>
+    <position name="left_ankle_act" joint="left_ankle_pitch" ctrlrange="-0.9 0.7"/>
+    <position name="right_hip_act" joint="right_hip_pitch" ctrlrange="-1.4 1.2"/>
+    <position name="right_knee_act" joint="right_knee" ctrlrange="-2.3 0.1"/>
+    <position name="right_ankle_act" joint="right_ankle_pitch" ctrlrange="-0.9 0.7"/>
+  </actuator>
+
+  <sensor>
+    <framequat name="torso_quat" objtype="body" objname="torso"/>
+    <framepos name="torso_pos" objtype="body" objname="torso"/>
+    <framelinvel name="torso_linvel" objtype="body" objname="torso"/>
+    <frameangvel name="torso_angvel" objtype="body" objname="torso"/>
+    <jointpos name="joint_pos" joint="left_hip_pitch"/>
+    <jointvel name="joint_vel" joint="left_hip_pitch"/>
+  </sensor>
+</mujoco>

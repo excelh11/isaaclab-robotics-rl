@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isaaclab-rl-lab"
+version = "0.1.0"
+description = "Isaac Lab 로보틱스 강화학습: 설치부터 G1 보행까지 열 단계 과제와 CPU 검증 도구"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+keywords = ["isaac-lab", "isaac-sim", "reinforcement-learning", "ppo", "rsl-rl", "mujoco", "robotics"]
+dependencies = [
+    "mujoco>=3.2.0",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+# GPU 워크스테이션에서는 Isaac Lab 자체 설치가 별도로 필요합니다. 아래는 그 위에 얹는 rsl_rl 묶음입니다.
+rl = ["rsl-rl-lib>=2.3.0"]
+dev = ["pillow>=10.0"]
+
+[project.scripts]
+rllab-verify = "scripts.verify_rl_basics:main"
+rllab-check = "scripts.verify_workspace:main"
+rllab-diagrams = "scripts.make_flow_diagrams:main"
+rllab-urdf = "scripts.check_urdf_asset:main"
+rllab-render = "scripts.render_frames:main"
+
+[tool.setuptools]
+packages = ["rl_lab", "rl_lab.envs", "scripts"]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

@@ -1,0 +1,70 @@
+<mujoco model="arm3_pick_place">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <statistic center="0.3 0 0.4" extent="0.9"/>
+
+  <default>
+    <geom friction="1.0 0.005 0.0001" contype="1" conaffinity="1"/>
+    <position kp="600" kv="25" ctrllimited="true" forcelimited="true" forcerange="-120 120"/>
+    <default class="arm">
+      <joint type="hinge" axis="0 1 0" damping="0.05"/>
+    </default>
+  </default>
+
+  <asset>
+    <material name="link" rgba="0.24 0.30 0.45 1"/>
+    <material name="joint" rgba="0.85 0.55 0.20 1"/>
+    <material name="cube" rgba="0.18 0.42 0.72 1"/>
+    <material name="tray" rgba="0.22 0.55 0.36 1"/>
+  </asset>
+
+  <worldbody>
+    <geom name="table" type="plane" size="0 0 0.05" rgba="0.93 0.93 0.95 1"/>
+    <light name="key" pos="0.4 -1.6 2.0" dir="0 0.3 -1" directional="true" diffuse="0.75 0.75 0.75"/>
+    <camera name="front" pos="0.45 -1.55 0.85" xyaxes="1 0 0 0 0.55 0.84" fovy="42"/>
+    <camera name="closeup" pos="0.55 -0.75 0.55" xyaxes="0.95 0.3 0 -0.2 0.6 0.77" fovy="38"/>
+
+    <body name="base" pos="0 0 0.06">
+      <geom name="base_plate" type="cylinder" size="0.09 0.03" mass="3.0" material="link"/>
+      <body name="link1" pos="0 0 0.05">
+        <joint name="joint1" class="arm" range="-2.6 2.6"/>
+        <geom name="link1_geom" type="capsule" fromto="0 0 0 0 0 0.30" size="0.035" mass="1.4" material="link"/>
+        <body name="link2" pos="0 0 0.30">
+          <joint name="joint2" class="arm" range="-2.4 2.4"/>
+          <geom name="link2_geom" type="capsule" fromto="0 0 0 0 0 0.25" size="0.028" mass="1.0" material="link"/>
+          <body name="link3" pos="0 0 0.25">
+            <joint name="joint3" class="arm" range="-2.4 2.4"/>
+            <geom name="link3_geom" type="capsule" fromto="0 0 0 0 0 0.18" size="0.022" mass="0.6" material="link"/>
+            <site name="tcp" pos="0 0 0.20" size="0.012" rgba="0.1 0.1 0.1 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <body name="cube" pos="0.34 0 0.03">
+      <freejoint name="cube_free"/>
+      <geom name="cube_geom" type="box" size="0.03 0.03 0.03" mass="0.08" material="cube" friction="1.4 0.01 0.0005"/>
+    </body>
+
+    <body name="tray" pos="0.56 0 0">
+      <geom name="tray_floor" type="box" pos="0 0 0.008" size="0.055 0.06 0.008" material="tray"/>
+      <geom name="tray_back" type="box" pos="0.062 0 0.032" size="0.008 0.06 0.032" material="tray"/>
+      <geom name="tray_front" type="box" pos="-0.062 0 0.032" size="0.008 0.06 0.032" material="tray"/>
+      <geom name="tray_left" type="box" pos="0 0.068 0.032" size="0.055 0.008 0.032" material="tray"/>
+      <geom name="tray_right" type="box" pos="0 -0.068 0.032" size="0.055 0.008 0.032" material="tray"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="joint1_act" joint="joint1" ctrlrange="-2.6 2.6"/>
+    <position name="joint2_act" joint="joint2" ctrlrange="-2.4 2.4"/>
+    <position name="joint3_act" joint="joint3" ctrlrange="-2.4 2.4"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="j1_pos" joint="joint1"/>
+    <jointpos name="j2_pos" joint="joint2"/>
+    <jointpos name="j3_pos" joint="joint3"/>
+    <framepos name="tcp_pos" objtype="site" objname="tcp"/>
+  </sensor>
+</mujoco>
